@@ -1,0 +1,106 @@
+[
+  {
+    "doc": "apple",
+    "title": "Apple · FY2024 Form 10-K",
+    "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "page": 29,
+    "heading": "Operations · USD millions",
+    "text": "Selected annual figures. Sales are split into products and services.\nMetric | FY2024 | FY2023 | FY2022\nProduct sales | 294,866 | 298,085 | 316,199\nServices sales | 96,169 | 85,200 | 78,129\nTotal net sales | 391,035 | 383,285 | 394,328\nGross margin | 180,683 | 169,148 | 170,782\nResearch and development | 31,370 | 29,915 | 26,251"
+  },
+  {
+    "doc": "harbor",
+    "title": "Harbor Transit · FY2025",
+    "page": 1,
+    "heading": "Liquidity",
+    "source": "Synthetic",
+    "text": "Year-end cash reserves totaled $32 million. The revolving credit facility matures in 2028."
+  },
+  {
+    "doc": "harbor",
+    "title": "Harbor Transit · FY2025",
+    "page": 2,
+    "heading": "Operations",
+    "source": "Synthetic",
+    "text": "Passenger volume rose after the northern rail extension opened.\nMetric (USD million) | FY2025 | FY2024\nRevenue | 130 | 121\nOperating profit | 11 | 9"
+  },
+  {
+    "doc": "harbor",
+    "title": "Harbor Transit · FY2025",
+    "page": 3,
+    "heading": "Risk factors",
+    "source": "Synthetic",
+    "text": "Fuel costs and rail maintenance delays threaten service reliability."
+  },
+  {
+    "doc": "harbor",
+    "title": "Harbor Transit · FY2025",
+    "page": 4,
+    "heading": "Workforce",
+    "source": "Synthetic",
+    "text": "The company employed 400 people at year end. Safety training covered 70% of employees."
+  },
+  {
+    "doc": "orchid",
+    "title": "Orchid Solar · FY2025",
+    "page": 1,
+    "heading": "Liquidity",
+    "source": "Synthetic",
+    "text": "Year-end cash reserves totaled $74 million. The revolving credit facility matures in 2029."
+  },
+  {
+    "doc": "orchid",
+    "title": "Orchid Solar · FY2025",
+    "page": 2,
+    "heading": "Operations",
+    "source": "Synthetic",
+    "text": "Panel shipments increased after adding a second assembly line.\nMetric (USD million) | FY2025 | FY2024\nRevenue | 153 | 142\nOperating profit | 15 | 12"
+  },
+  {
+    "doc": "orchid",
+    "title": "Orchid Solar · FY2025",
+    "page": 3,
+    "heading": "Risk factors",
+    "source": "Synthetic",
+    "text": "Supplier concentration exposes the company to silicon shortages."
+  },
+  {
+    "doc": "orchid",
+    "title": "Orchid Solar · FY2025",
+    "page": 4,
+    "heading": "Workforce",
+    "source": "Synthetic",
+    "text": "The company employed 521 people at year end. Safety training covered 78% of employees."
+  },
+  {
+    "doc": "cedar",
+    "title": "Cedar Robotics · FY2025",
+    "page": 1,
+    "heading": "Liquidity",
+    "source": "Synthetic",
+    "text": "Year-end cash reserves totaled $19 million. The revolving credit facility matures in 2030."
+  },
+  {
+    "doc": "cedar",
+    "title": "Cedar Robotics · FY2025",
+    "page": 2,
+    "heading": "Operations",
+    "source": "Synthetic",
+    "text": "Warehouse automation installations drove higher maintenance fees.\nMetric (USD million) | FY2025 | FY2024\nRevenue | 176 | 163\nOperating profit | 19 | 15"
+  },
+  {
+    "doc": "cedar",
+    "title": "Cedar Robotics · FY2025",
+    "page": 3,
+    "heading": "Risk factors",
+    "source": "Synthetic",
+    "text": "A single sensor supplier creates production risk during port closures."
+  },
+  {
+    "doc": "cedar",
+    "title": "Cedar Robotics · FY2025",
+    "page": 4,
+    "heading": "Workforce",
+    "source": "Synthetic",
+    "text": "The company employed 642 people at year end. Safety training covered 86% of employees."
+  }
+]
