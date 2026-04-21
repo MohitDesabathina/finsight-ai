@@ -1,0 +1,35 @@
+import json
+import lancedb
+import pyarrow as pa
+import pytest
+from engine import Library, read_pages
+
+
+@pytest.fixture(scope="module")
+def library(tmp_path_factory):
+    return Library(tmp_path_factory.mktemp("ev"), read_pages())
+
+
+@pytest.mark.parametrize("query,period,column,value",[
+    ("Apple services sales FY2023 85,200","FY2023",2,"85,200"),
+    ("Apple services revenue 2024 96169","FY2024",1,"96,169"),
+    ("Apple services 2022","FY2022",3,"78,129"),
+])
+def test_exact_table_evidence(library, query, period, column, value):
+    hit = library.search(query)[0]
+    assert hit["supported"] and hit["coverage"] == 1 and not hit["missing"]
+    cell, = hit["evidence"]
+    assert cell["line"] in hit["text"].splitlines()
+    assert cell["row"] == 2 and cell["metric"] == "Services sales"
+    assert cell["column"] == column and cell["period"] == period
+    assert hit["table"][2][column] == cell["value"] == value
+    assert hit["lexicalRank"] == 1 and hit["vectorRank"] is not None
+    json.dumps(hit, allow_nan=False)
+
+
+
+
+
+
+
+
