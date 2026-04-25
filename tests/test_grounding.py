@@ -27,6 +27,17 @@ def test_exact_table_evidence(library, query, period, column, value):
     json.dumps(hit, allow_nan=False)
 
 
+@pytest.mark.parametrize("query",[
+    "Apple services 2023 96,169", "Apple services 2024 85,200",
+    "Apple services sales FY2024 294866", "Apple services 96", "Apple services 169",
+    "Apple services 2024 -96169", "Apple services 2024 96169%",
+    "Orchid cash 2029", "Cedar revenue 130", "Cedar Harbor revenue",
+    "Cedar workforce 521", "Orchid solar cash 2099",
+])
+def test_mixed_claims_have_no_grounded_line(library, query):
+    hits = library.search(query)
+    assert all(not hit["supported"] and not hit["evidence"] for hit in hits)
+    assert all(hit["reason"] for hit in hits)
 
 
 
