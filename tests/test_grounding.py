@@ -40,6 +40,15 @@ def test_mixed_claims_have_no_grounded_line(library, query):
     assert all(hit["reason"] for hit in hits)
 
 
+def test_coverage_explains_cross_column_claim_and_missing_terms(library):
+    hit = library.search("Apple services 2023 96169")[0]
+    assert hit["coverage"] == 1 and not hit["missing"] and "single" in hit["reason"]
+    hit = library.search("Apple services 2099")[0]
+    assert hit["missing"] == ["2099"] and hit["coverage"] == pytest.approx(2/3)
+    assert library.search("revenue", doc="unknown") == []
+    result = library.search("revenue", doc="harbor")
+    assert result and all(hit["doc"] == "harbor" for hit in result)
+    assert result[0]["evidence"][0]["value"] == "130"
 
 
 
