@@ -51,5 +51,15 @@ def test_coverage_explains_cross_column_claim_and_missing_terms(library):
     assert result[0]["evidence"][0]["value"] == "130"
 
 
+def test_stable_input_order_and_immutable_response(tmp_path):
+    pages = read_pages()
+    a = Library(tmp_path, pages)
+    before = a.search("revenue")
+    b = Library(tmp_path, pages[::-1])
+    assert b.version == a.version
+    assert b.search("revenue") == before
+    before[0]["evidence"][0]["line"] = "changed"
+    before[0]["table"][1][1] = "changed"
+    assert a.search("revenue") == b.search("revenue")
 
 
