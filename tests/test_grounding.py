@@ -63,3 +63,16 @@ def test_stable_input_order_and_immutable_response(tmp_path):
     assert a.search("revenue") == b.search("revenue")
 
 
+def test_equal_length_vector_corruption_rejected(tmp_path):
+    pages = read_pages()
+    lib = Library(tmp_path, pages)
+    db = lancedb.connect(str(tmp_path/"db"))
+    name = "p" + "a"*16
+    data = pa.table({"key":lib.keys,
+                     "vector":pa.array([[0.]*384]*len(pages), type=pa.list_(pa.float32(),384))})
+    db.create_table(name, data)
+    pointer = tmp_path/"current"
+    pointer.write_text(lib.version+":"+name, encoding="ascii")
+    with pytest.raises(IOError, match="Snapshot"):
+        Library(tmp_path, pages)
+    assert pointer.read_text() == lib.version+":"+name
