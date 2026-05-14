@@ -15,4 +15,10 @@ def test_vendor_corruption():
         if expected=="FileNotFoundError":
             (folder/".runtime/vendor/react.js").write_bytes(b"bad bytes")
 
+def test_pointer_recovery():
+    from engine import Library,read_pages
+    folder=ROOT/".runtime"/uuid.uuid4().hex[:8]
+    folder.mkdir()
+    (folder/"current").write_text("corrupt")
+    assert Library(folder,read_pages()).search("silicon")[0]["id"]=="orchid-3"
 
