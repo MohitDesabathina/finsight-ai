@@ -75,6 +75,9 @@ def source_page(lib, key):
     return dict(p, id=key, table=table(p["text"]))
 
 
+@app.get("/page/{key}")
+def page(key: str):
+    return source_page(library(), key)
 
 
 def cells(rows):
