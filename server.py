@@ -87,6 +87,17 @@ def cells(rows):
                 yield (row[0], period), value
 
 
+@app.get("/compare")
+def compare(left: str, right: str):
+    lib = library()
+    a, b = source_page(lib, left), source_page(lib, right)
+    # Include only unambiguous labels, without inferring units or currency.
+    sides = [list(cells(p["table"])) for p in (a, b)]
+    counts = [Counter(key for key, _ in pairs) for pairs in sides]
+    other = dict(sides[1])
+    common = [dict(metric=key[0], period=key[1], left=value, right=other[key])
+              for key, value in sides[0] if counts[0][key] == counts[1][key] == 1]
+    return dict(left=a, right=b, common=common, version=lib.version)
 
 
 class LocalTransport(httpx.HTTPTransport):
