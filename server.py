@@ -170,6 +170,23 @@ def answer(query, hits):
     return grounded(query, hits)[0]
 
 
+@app.get("/search")
+def search(q: str=Query(min_length=1,max_length=200), ask: bool=False, doc: str | None=None):
+    if not tokens(q) or not q.isprintable():
+        raise HTTPException(422,"Enter specific words or numbers.")
+    lib = library()
+    if doc is not None and not any(p["doc"] == doc for p in lib.pages.values()):
+        raise HTTPException(404, "Document not found.")
+    try:
+        hits = lib.search(q.strip(), doc=doc)
+    except (OSError, RuntimeError, ValueError, KeyError) as exc:
+        with app.state.lock:
+            if app.state.library is lib:
+                app.state.library = None
+        raise HTTPException(503, "Search index unavailable. Retry to reopen it.") from exc
+    text, citation = grounded(q, hits) if ask else (None, None)
+    return dict(hits=hits, answer=text, citation=citation, model=bool(MODEL),
+                pages=len(lib.pages), version=lib.version)
 
 
 if __name__=="__main__":
