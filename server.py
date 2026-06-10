@@ -57,6 +57,9 @@ app.add_middleware(TrustedHostMiddleware,allowed_hosts=["127.0.0.1","localhost",
 app.mount("/static", StaticFiles(directory=ROOT/"static"))
 app.mount("/vendor", StaticFiles(directory=ROOT/".runtime/vendor"))
 
+@app.get("/")
+def home():
+    return FileResponse(ROOT/"static/index.html")
 
 @app.get("/documents")
 def documents():
