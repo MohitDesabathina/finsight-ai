@@ -33,6 +33,31 @@ def test_compare_and_filter(client):
     assert client.get("/compare?left=absent&right=orchid-2").status_code == 404
 
 
+def test_exact_table_evidence(client, monkeypatch):
+    monkeypatch.setattr(server, "MODEL", "mock")
+    services = "Services sales | 96,169 | 85,200 | 78,129"
+    replies = iter(["Metric | FY2024 | FY2023 | FY2022",
+                    "Product sales | 294,866 | 298,085 | 316,199",
+                    services + "\n", services + "\u202e", services, services])
+
+    def fake_post(self, url, **kwargs):
+        assert url == "http://127.0.0.1:11434/api/generate"
+        assert kwargs["json"]["options"]["num_predict"] <= 200
+        return httpx.Response(200, json={"response": next(replies)}, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx.Client, "post", fake_post)
+    params = dict(q="Apple services FY2023", ask=True)
+    for _ in range(4):
+        result = client.get("/search", params=params).json()
+        assert result["citation"] is None and result["answer"] == server.INSUFFICIENT
+    result = client.get("/search", params=params).json()
+    assert result["citation"]["line"] == services
+    assert result["citation"]["id"] == "apple-29"
+    assert any(e["value"] == "85,200" and e["period"] == "FY2023"
+               for e in result["citation"]["values"])
+    hits = result["hits"]
+    hits[0]["evidence"][0]["value"] = "invented"
+    assert server.answer(params["q"], hits) == server.INSUFFICIENT
 
 
 
