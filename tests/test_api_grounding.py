@@ -60,6 +60,14 @@ def test_exact_table_evidence(client, monkeypatch):
     assert server.answer(params["q"], hits) == server.INSUFFICIENT
 
 
+def test_search_reopens_after_failure(client, monkeypatch):
+    def fail(*args, **kwargs):
+        raise OSError("private details")
+
+    monkeypatch.setattr(server.library(), "search", fail)
+    response = client.get("/search?q=apple")
+    assert response.status_code == 503 and "private details" not in response.text
+    assert client.get("/search?q=apple").json()["hits"][0]["id"] == "apple-29"
 
 
 
