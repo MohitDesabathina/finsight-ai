@@ -70,4 +70,11 @@ def test_search_reopens_after_failure(client, monkeypatch):
     assert client.get("/search?q=apple").json()["hits"][0]["id"] == "apple-29"
 
 
+def test_transport_caps_and_closes(monkeypatch):
+    stream = httpx.Response(200, stream=httpx.ByteStream(b"x" * 65537))
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", lambda *_: stream)
+    with server.LocalTransport(trust_env=False) as transport:
+        with pytest.raises(ValueError, match="too large"):
+            transport.handle_request(httpx.Request("POST", "http://127.0.0.1/"))
+    assert stream.is_closed
 
