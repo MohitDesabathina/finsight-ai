@@ -1,0 +1,33 @@
+import os
+import uuid
+import json
+from concurrent.futures import ThreadPoolExecutor
+import pytest
+from fastapi.testclient import TestClient
+import server
+from engine import Library, ROOT, read_pages, table
+
+@pytest.fixture(scope="session")
+def index_dir(tmp_path_factory):
+    return tmp_path_factory.mktemp("ix")
+
+@pytest.fixture(scope="module")
+def db(index_dir):
+    return Library(index_dir,read_pages())
+
+def test_eval(db):
+    values=[]
+    for query,expected in json.loads((ROOT/"queries.json").read_text()):
+        ids=[p["id"] for p in db.search(query)]
+        rank=ids.index(expected)+1 if expected in ids else 0
+        values.append((query,expected,rank))
+    score=sum(1/r if r else 0 for _,_,r in values)/len(values)
+    report={"queries":values,"mrr5":score,"recall5":sum(r>0 for _,_,r in values)/len(values)}
+    (ROOT/".runtime/scores.json").write_text(json.dumps(report,indent=2))
+    assert score>=.9 and report["recall5"]==1
+
+
+
+
+
+
