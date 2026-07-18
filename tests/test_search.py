@@ -26,6 +26,11 @@ def test_eval(db):
     (ROOT/".runtime/scores.json").write_text(json.dumps(report,indent=2))
     assert score>=.9 and report["recall5"]==1
 
+def test_reopen(db,index_dir):
+    path=index_dir
+    before=(path/"current").read_bytes()
+    assert Library(path,read_pages()).search("apple")[0]["page"]==29
+    assert (path/"current").read_bytes()==before
 
 
 
