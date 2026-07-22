@@ -32,6 +32,13 @@ def test_reopen(db,index_dir):
     assert Library(path,read_pages()).search("apple")[0]["page"]==29
     assert (path/"current").read_bytes()==before
 
+def test_atomic(db,monkeypatch,index_dir):
+    path=index_dir
+    before=(path/"current").read_bytes()
+    monkeypatch.setattr(os,"replace",lambda *_: (_ for _ in ()).throw(PermissionError()))
+    with pytest.raises(PermissionError):
+        Library(path,read_pages()[:-1])
+    assert (path/"current").read_bytes()==before
 
 
 
