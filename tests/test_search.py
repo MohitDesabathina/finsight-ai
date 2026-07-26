@@ -40,6 +40,10 @@ def test_atomic(db,monkeypatch,index_dir):
         Library(path,read_pages()[:-1])
     assert (path/"current").read_bytes()==before
 
+def test_tables(db):
+    assert db.search("Apple services")[0]["table"][2][1]=="96,169"
+    with pytest.raises(ValueError):
+        table("Name|Value\nA|B|C")
 
 
 
