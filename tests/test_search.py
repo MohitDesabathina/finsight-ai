@@ -45,5 +45,8 @@ def test_tables(db):
     with pytest.raises(ValueError):
         table("Name|Value\nA|B|C")
 
+def test_concurrent(db):
+    with ThreadPoolExecutor(4) as pool:
+        assert all(h[0]["id"]=="orchid-3" for h in pool.map(db.search,["silicon shortages"]*12))
 
 
