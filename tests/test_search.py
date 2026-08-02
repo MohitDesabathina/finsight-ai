@@ -49,4 +49,15 @@ def test_concurrent(db):
     with ThreadPoolExecutor(4) as pool:
         assert all(h[0]["id"]=="orchid-3" for h in pool.map(db.search,["silicon shortages"]*12))
 
+def test_api(monkeypatch):
+    monkeypatch.setenv("FINSIGHT_PROBE",uuid.uuid4().hex)
+    monkeypatch.setattr(server,"MODEL","")
+    with TestClient(server.app) as client:
+        for q in [""," \t","q"*201,"???"]:
+            assert client.get("/search",params={"q":q}).status_code==422
+        for q in ["lunar freight","Apple dividend 2099","Cedar profit 2040"]:
+            assert client.get("/search",params={"q":q,"ask":True}).json()["answer"]=="Insufficient evidence."
+        assert client.get("/page/apple-29").json()["page"]==29
+        assert client.get("/page/unknown").status_code==404
+        assert "Search only" in client.get("/search?q=apple&ask=true").json()["answer"]
 
