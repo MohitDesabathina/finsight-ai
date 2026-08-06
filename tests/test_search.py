@@ -61,3 +61,12 @@ def test_api(monkeypatch):
         assert client.get("/page/unknown").status_code==404
         assert "Search only" in client.get("/search?q=apple&ask=true").json()["answer"]
 
+def test_model_guard(db,monkeypatch):
+    monkeypatch.setattr(server,"MODEL","test")
+    query="Orchid silicon"
+    hits=db.search(query)
+    for reply,expected in [("unsupported","Insufficient"),(hits[0]["text"],"p. 3")]:
+        def mock(*a,**kw):
+            return server.httpx.Response(200,json={"response":reply},request=server.httpx.Request("POST","http://localhost"))
+        monkeypatch.setattr(server.httpx.Client,"post",mock)
+        assert expected in server.answer(query,hits)
