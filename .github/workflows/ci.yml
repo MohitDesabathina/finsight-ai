@@ -18,6 +18,7 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 15
     env:
+      FINSIGHT_SUITE: 'full'
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
       PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
@@ -30,3 +31,30 @@ jobs:
           python-version: '3.14.11'
       - run: python -IB setup.py
       - run: .\.venv\Scripts\python.exe -m pytest -q
+      - name: Report measurements for this run
+        shell: python -I {0}
+        run: |
+          import json, math, os, platform
+          from pathlib import Path
+
+          source = Path(".runtime/perf.json")
+          samples = json.loads(source.read_text())["raw_ns"]
+          if len(samples) != 100 or any(type(t) is not int or t < 0 for t in samples):
+              raise ValueError("Unexpected timing data")
+          ordered = sorted(samples)
+          lines = [
+              "### Search the repeated-topic corpus",
+              f"{platform.system()} {platform.machine()} · {len(samples):,} samples · nearest rank",
+              "",
+              "| Percentile | Milliseconds |",
+              "| --- | ---: |",
+          ]
+          for p in (50, 95, 99):
+              ns = ordered[math.ceil(p * len(samples) / 100) - 1]
+              lines.append(f"| p{p} | {ns / 1_000_000:.6f} |")
+          lines += ["", "Shared runner. See BENCHMARK.md for the workload and exclusions."]
+          report = "\n".join(lines)
+          print(report)
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as out:
+              print(report, file=out)
+          print("Observations (ns)", ",".join(map(str, samples)))

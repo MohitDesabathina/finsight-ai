@@ -2,7 +2,11 @@
 
 Search local financial reports and trace an answer back to its source page. The retrieval engine combines BM25 with hashed vector search and checks proposed answers against retrieved text. A matching passage can still be irrelevant.
 
-[Implementation](engine.py) · [Tests](tests/test_grounding.py) · [Architecture](ARCHITECTURE.md) · [Benchmark](BENCHMARK.md)
+[Implementation](engine.py) · [Tests](tests/test_grounding.py) · [Architecture](ARCHITECTURE.md) · [Benchmark](BENCHMARK.md) · [CI runs](https://github.com/MohitDesabathina/finsight-ai/actions/workflows/ci.yml)
+
+[Regression test](https://github.com/MohitDesabathina/finsight-ai/blob/cdba03813c0c4fef36ae720b713ff491b436785e/tests/test_grounding.py#L37) · Check what happens when a proposed answer combines claims that no single source line supports.
+
+> **Project history.** Published on GitHub in December 2026. The commit history includes reconstructed milestones. [Development notes](STATUS.md) explain the dates and the scope of the tests.
 
 ## Local setup
 
@@ -14,7 +18,3 @@ To enable extractive answers, set FINSIGHT_MODEL to an already installed local O
 
 ## Evidence search and export
 Use Report to restrict search, then inspect matched terms and individual evidence. Pin a page, search again and export both citations as JSON. Exports include your search terms. Check original source units. The optional model was tested with mocked responses. Run verify.bat full and .venv\Scripts\python.exe probe.py for the Windows suite and isolated restart test.
-
-## Project history
-
-Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.
