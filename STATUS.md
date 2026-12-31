@@ -1,3 +1,5 @@
+> **Historical development log.** Checkpoints, pending tasks and artifact paths refer to the local builds described below. Files mentioned here may be absent from this checkout. See the [README](README.md) for usage instructions and notes on reconstructed dates.
+
 # IMPLEMENTING | New application. Specification reviewed. Next resolve Python 3.14 wheels and React.
 Python 3.14.11 pip wheel download --require-hashes exit 0. 33 dependencies. LanceDB initial IO error 3 corrected by compact table names. Search smoke exit 0. Next tests.
 python -m pytest -q exit 0, 7 passed in 1.98s, one TestClient deprecation. 12 queries MRR@5 and Recall@5 1.0. Added UI and scripts. Next run launcher.
