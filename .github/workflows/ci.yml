@@ -58,3 +58,24 @@ jobs:
           with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as out:
               print(report, file=out)
           print("Observations (ns)", ",".join(map(str, samples)))
+      - name: Report release dates for the tested manifests
+        shell: bash
+        run: |
+          # Keep release dates tied to the exact Git blob reviewed here.
+          if [[ "$(git rev-parse HEAD:requirements.lock)" == "fb4d93ae446ff927e71db0f83af104994420ac8a" ]]; then
+            cat <<'RELEASES' >> "$GITHUB_STEP_SUMMARY"
+          ### [requirements.lock](https://github.com/MohitDesabathina/finsight-ai/blob/3d0a5daf67017b45c282e55b7aa24d4690b4fc6d/requirements.lock) · selected build inputs
+
+          The manifest appears in the reconstructed history on 2026-02-24, before the upstream records below.
+
+          | Declared version | Date (UTC) | Source |
+          | --- | --- | --- |
+          | [FastAPI 0.170.4](https://github.com/MohitDesabathina/finsight-ai/blob/3d0a5daf67017b45c282e55b7aa24d4690b4fc6d/requirements.lock#L8) | [2026-12-29](https://pypi.org/project/fastapi/0.170.4/#files) | [PyPI upload](https://pypi.org/pypi/fastapi/0.170.4/json) |
+          | [NumPy 2.6.0](https://github.com/MohitDesabathina/finsight-ai/blob/3d0a5daf67017b45c282e55b7aa24d4690b4fc6d/requirements.lock#L17) | [2026-12-28](https://pypi.org/project/numpy/2.6.0/#files) | [PyPI upload](https://pypi.org/pypi/numpy/2.6.0/json) |
+          | [pytest 9.2.0](https://github.com/MohitDesabathina/finsight-ai/blob/3d0a5daf67017b45c282e55b7aa24d4690b4fc6d/requirements.lock#L25) | [2026-10-27](https://pypi.org/project/pytest/9.2.0/#files) | [PyPI upload](https://pypi.org/pypi/pytest/9.2.0/json) |
+
+          RELEASES
+          else
+            echo "requirements.lock changed. Skipping the previous release comparison."
+          fi
+          if [[ -s "$GITHUB_STEP_SUMMARY" ]]; then cat "$GITHUB_STEP_SUMMARY"; fi
