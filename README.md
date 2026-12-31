@@ -6,7 +6,7 @@ Search local financial reports and trace an answer back to its source page. The 
 
 [Regression test](https://github.com/MohitDesabathina/finsight-ai/blob/cdba03813c0c4fef36ae720b713ff491b436785e/tests/test_grounding.py#L37) · Check what happens when a proposed answer combines claims that no single source line supports.
 
-> **Project history.** Published on GitHub in December 2026. The commit history includes reconstructed milestones. [Development notes](STATUS.md) explain the dates and the scope of the tests.
+> **Project history.** The [filing search specification](https://github.com/MohitDesabathina/finsight-ai/blob/4a169b8d630470719a48a69db93903def9ad2e70/SPEC.md#L1) records December 29, 2026 as the implementation date. Commit dates include reconstructed milestones. Published on GitHub in December 2026. [Development notes](STATUS.md) explain the dates and the scope of the tests.
 
 ## Local setup
 
